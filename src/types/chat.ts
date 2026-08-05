@@ -4,3 +4,37 @@ export interface Message {
   content: string;
   createdAt: string;
 }
+
+export interface Chat {
+  _id: string;
+  title: string;
+  createdAt: string;
+}
+
+export interface ChatMessage {
+  chatId: string;
+  sender: "user" | "assistant";
+  content: string;
+  _id: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MessageResponse {
+  userMessage: ChatMessage;
+  assistantMessage: ChatMessage;
+}
+
+export interface ChatMessage {
+  chatId: string;
+  sender: "user" | "assistant";
+  content: string;
+  _id: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SendMessageResponse {
+  userMessage: ChatMessage;
+  assistantMessage: ChatMessage;
+}

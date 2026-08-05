@@ -1,38 +1,6 @@
 import api from "../api/axios";
+import type { Chat, MessageResponse, SendMessageResponse } from "../types/chat";
 
-interface Chat {
-  _id: string;
-  title: string;
-  createdAt: string;
-}
-
-interface ChatMessage {
-  chatId: string;
-  sender: "user" | "assistant";
-  content: string;
-  _id: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface MessageResponse {
-  userMessage: ChatMessage;
-  assistantMessage: ChatMessage;
-}
-
-interface ChatMessage {
-  chatId: string;
-  sender: "user" | "assistant";
-  content: string;
-  _id: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface SendMessageResponse {
-  userMessage: ChatMessage;
-  assistantMessage: ChatMessage;
-}
 
 // Create new chat
 export const createChat = async (): Promise<Chat> => {
