@@ -57,13 +57,9 @@ export function AuthProvider({ children }: Props) {
     });
 
     const data = response.data;
-
     localStorage.setItem("token", data.token);
-
     localStorage.setItem("user", JSON.stringify(data.user));
-
     setToken(data.token);
-
     setUser(data.user);
   };
 
@@ -94,6 +90,31 @@ export function AuthProvider({ children }: Props) {
 
     setUser(null);
   };
+
+  useEffect(() => {
+    const loadUser = async () => {
+      const token = localStorage.getItem("token");
+      console.log("user token", token)
+
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await api.get("/user/profile");
+        console.log("profile details:;", response);
+
+        setUser(response.data);
+      } catch (error) {
+        logout();
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadUser();
+  }, []);
 
   return (
     <AuthContext.Provider
