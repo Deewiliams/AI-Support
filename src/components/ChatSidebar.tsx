@@ -10,6 +10,8 @@ export default function ChatSidebar() {
   // const [messages, setMessages] = useState<Message[]>([]);
   console.log("messages", messages);
 
+  console.log("messages", messages);
+  console.log("recentChats", recentChats);
   const fetchChats = async () => {
     try {
       await getChats(chatId);
@@ -48,13 +50,14 @@ export default function ChatSidebar() {
 
         <Text c="dimmed">Recent Chats</Text>
 
-        {recentChats.map((chat) => (
+        {recentChats.map((chat) =>  (
+
           <Button
             key={chat._id}
             onClick={() => loadChat(chat._id)}
             variant="subtle"
           >
-            {chat.title}
+            {chat.lastMessage}
           </Button>
         ))}
       </Stack>

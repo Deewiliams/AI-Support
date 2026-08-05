@@ -43,6 +43,7 @@ export interface RecentChat {
   _id: string;
   userId: string;
   title?: string;
+  lastMessage: string;
   createdAt: string;
   updatedAt: string;
 }
