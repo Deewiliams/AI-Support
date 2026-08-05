@@ -1,18 +1,35 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
+import Login from "./admin/Login";
+import Register from "./admin/Register";
+import CustomerChat from "./clientPage/CustomerChat";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login />} />
-
+        <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/chat" element={<CustomerChat />} />
       </Routes>
     </BrowserRouter>
   );
 }
+
+// import { BrowserRouter, Routes, Route } from "react-router-dom";
+// import Login from "./admin/Login";
+// import Register from "./admin/Register";
+// import Dashboard from "./admin/Dashboard";
+
+// export default function App() {
+//   return (
+//     <BrowserRouter>
+//       <Routes>
+//         <Route path="/login" element={<Login />} />
+
+//         <Route path="/register" element={<Register />} />
+
+//         <Route path="/" element={<Dashboard />} />
+//       </Routes>
+//     </BrowserRouter>
+//   );
+// }

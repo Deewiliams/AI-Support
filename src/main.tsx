@@ -9,6 +9,8 @@ import App from "./App";
 import "@mantine/core/styles.css";
 // import "@mantine/notifications/styles.css";
 
+import { AuthProvider } from "./context/AuthContext";
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <MantineProvider
@@ -18,7 +20,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     >
       {/* <Notifications /> */}
 
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </MantineProvider>
   </React.StrictMode>,
 );
