@@ -9,7 +9,7 @@ import {
   Stack,
 } from "@mantine/core";
 import DashboardSidebar from "../components/DashboardSidebar";
-import DashboardHeader from "../components/DashboardHeader";
+import DashboardHeader from "../components/Header";
 import StatCard from "../components/StatCard";
 
 // import DashboardSidebar from "../components/DashboardSidebar";
