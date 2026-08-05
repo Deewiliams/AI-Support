@@ -1,46 +1,32 @@
 import { Box, Group, TextInput, Button, Paper } from "@mantine/core";
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-
-const API_URL = "http://localhost:8000/api/chat";
+import { sendChatMessage } from "../services/chatService";
 
 export default function ChatWindow() {
   const { chatId } = useAuth();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  const sendMessage = async () => {
-    if (!message.trim()) return;
-
+ 
+  const handleSendMessage = async () => {
     try {
-      const token = localStorage.getItem("token");
-
-      const response = await fetch(`${API_URL}/message`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          chatId,
-          message,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to send message");
-      }
-
-      const data = await response.json();
-
-      setMessages((prev) => [...prev, data.userMessage, data.assistantMessage]);
-
+      setLoading(true);
+      const response = await sendChatMessage(chatId, message);
+      console.log("response", response);
+      setMessages((prev) => [
+        ...prev,
+        response.userMessage,
+        response.assistantMessage,
+      ]);
       setMessage("");
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
-
   return (
     <Box
       h="90vh"
@@ -79,11 +65,13 @@ export default function ChatWindow() {
             value={message}
             onChange={(e) => setMessage(e.currentTarget.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") sendMessage();
+              if (e.key === "Enter") handleSendMessage();
             }}
           />
 
-          <Button onClick={sendMessage}>Send</Button>
+          <Button onClick={handleSendMessage} loading={loading}>
+            Send
+          </Button>
         </Group>
       ) : null}
     </Box>
