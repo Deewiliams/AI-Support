@@ -38,3 +38,11 @@ export interface SendMessageResponse {
   userMessage: ChatMessage;
   assistantMessage: ChatMessage;
 }
+
+export interface RecentChat {
+  _id: string;
+  userId: string;
+  title?: string;
+  createdAt: string;
+  updatedAt: string;
+}

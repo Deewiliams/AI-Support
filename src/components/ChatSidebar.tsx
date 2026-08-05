@@ -1,13 +1,42 @@
 import { Button, Stack, Title, Text } from "@mantine/core";
 import { useAuth } from "../context/AuthContext";
+import { useEffect, useState } from "react";
+import { getChats, getRecentChats } from "../services/chatService";
+import type { RecentChat } from "../types/chat";
 
 export default function ChatSidebar() {
   const { handNewChat, chatId, loadingChat } = useAuth();
-  console.log("chatId", chatId);
+  const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
+
+  const fetchChats = async () => {
+    try {
+      await getChats(chatId);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchRecentChats = async () => {
+    try {
+      const response = await getRecentChats();
+      setRecentChats(response);
+      console.log("response", response);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchRecentChats();
+  }, []);
+
+  useEffect(() => {
+    fetchChats();
+  }, [chatId]);
   return (
     <>
       <Stack p="md">
-        <Title order={3}>🤖 Support AI</Title>
+        <Title order={3}>🤖 AI Support</Title>
 
         <Button onClick={handNewChat} loading={loadingChat}>
           {" "}
@@ -16,11 +45,11 @@ export default function ChatSidebar() {
 
         <Text c="dimmed">Recent Chats</Text>
 
-        <Button variant="subtle">Order Problem</Button>
-
-        <Button variant="subtle">Payment Issue</Button>
-
-        <Button variant="subtle">Account Help</Button>
+        {recentChats.map((chat) => (
+          <Button key={chat._id} variant="subtle">
+            {chat.title}
+          </Button>
+        ))}
       </Stack>
     </>
   );
