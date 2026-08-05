@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./admin/Login";
+import Login from "./clientPage/Login";
 import Register from "./admin/Register";
 import CustomerChat from "./clientPage/CustomerChat";
 
