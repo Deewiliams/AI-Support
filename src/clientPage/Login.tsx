@@ -40,14 +40,11 @@ export default function Login() {
   });
 
   const handleLogin = async (values: { email: string; password: string }) => {
-    console.log("handleLogin:::");
     try {
       setLoading(true);
 
       setError("");
-      console.log("login:::", values);
-      const response = await login(values.email, values.password);
-      console.log("login:::", response);
+       await login(values.email, values.password);
 
       navigate("/chat");
     } catch (error) {
@@ -67,7 +64,6 @@ export default function Login() {
     >
       <form
         onSubmit={form.onSubmit((values) => {
-          console.log("FORM VALUES:", values);
           handleLogin(values);
         })}
       >

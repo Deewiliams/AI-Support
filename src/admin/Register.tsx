@@ -11,9 +11,7 @@ export default function Register() {
     setLoading(true);
 
     try {
-      // API call here
 
-      console.log("Register");
     } finally {
       setLoading(false);
     }

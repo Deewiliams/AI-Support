@@ -11,7 +11,6 @@ export default function Login() {
     setLoading(true);
 
     try {
-      console.log("Login");
     } finally {
       setLoading(false);
     }

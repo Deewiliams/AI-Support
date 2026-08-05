@@ -91,7 +91,6 @@ export function AuthProvider({ children }: Props) {
   useEffect(() => {
     const loadUser = async () => {
       const token = localStorage.getItem("token");
-      console.log("user token", token);
 
       if (!token) {
         setLoading(false);
@@ -100,7 +99,6 @@ export function AuthProvider({ children }: Props) {
 
       try {
         const response = await api.get("/user/profile");
-        console.log("profile details:;", response);
 
         setUser(response.data);
       } catch (error) {

@@ -7,7 +7,6 @@ export default function ChatWindow() {
   const { chatId, messages, setMessages } = useAuth();
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  console.log("messages", messages);
   const handleSendMessage = async () => {
     if (!message.trim()) return;
 

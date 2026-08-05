@@ -5,13 +5,9 @@ import { getChats, getRecentChats } from "../services/chatService";
 import type { RecentChat } from "../types/chat";
 
 export default function ChatSidebar() {
-  const { handNewChat, chatId, loadingChat, loadChat, messages } = useAuth();
+  const { handNewChat, chatId, loadingChat, loadChat } = useAuth();
   const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
-  // const [messages, setMessages] = useState<Message[]>([]);
-  console.log("messages", messages);
 
-  console.log("messages", messages);
-  console.log("recentChats", recentChats);
   const fetchChats = async () => {
     try {
       await getChats(chatId);
@@ -24,7 +20,6 @@ export default function ChatSidebar() {
     try {
       const response = await getRecentChats();
       setRecentChats(response);
-      console.log("response", response);
     } catch (error) {
       console.error(error);
     }
