@@ -71,20 +71,21 @@ export default function ChatWindow() {
           </Paper>
         ))}
       </Box>
+      {chatId ? (
+        <Group>
+          <TextInput
+            flex={1}
+            placeholder="Ask something..."
+            value={message}
+            onChange={(e) => setMessage(e.currentTarget.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") sendMessage();
+            }}
+          />
 
-      <Group>
-        <TextInput
-          flex={1}
-          placeholder="Ask something..."
-          value={message}
-          onChange={(e) => setMessage(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") sendMessage();
-          }}
-        />
-
-        <Button onClick={sendMessage}>Send</Button>
-      </Group>
+          <Button onClick={sendMessage}>Send</Button>
+        </Group>
+      ) : null}
     </Box>
   );
 }
