@@ -5,8 +5,10 @@ import { getChats, getRecentChats } from "../services/chatService";
 import type { RecentChat } from "../types/chat";
 
 export default function ChatSidebar() {
-  const { handNewChat, chatId, loadingChat } = useAuth();
+  const { handNewChat, chatId, loadingChat, loadChat, messages } = useAuth();
   const [recentChats, setRecentChats] = useState<RecentChat[]>([]);
+  // const [messages, setMessages] = useState<Message[]>([]);
+  console.log("messages", messages);
 
   const fetchChats = async () => {
     try {
@@ -33,6 +35,7 @@ export default function ChatSidebar() {
   useEffect(() => {
     fetchChats();
   }, [chatId]);
+
   return (
     <>
       <Stack p="md">
@@ -46,7 +49,11 @@ export default function ChatSidebar() {
         <Text c="dimmed">Recent Chats</Text>
 
         {recentChats.map((chat) => (
-          <Button key={chat._id} variant="subtle">
+          <Button
+            key={chat._id}
+            onClick={() => loadChat(chat._id)}
+            variant="subtle"
+          >
             {chat.title}
           </Button>
         ))}

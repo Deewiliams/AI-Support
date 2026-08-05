@@ -1,6 +1,11 @@
 import api from "../api/axios";
-import type { Chat, MessageResponse, RecentChat, SendMessageResponse } from "../types/chat";
-
+import type {
+  Chat,
+  Message,
+  MessageResponse,
+  RecentChat,
+  SendMessageResponse,
+} from "../types/chat";
 
 // Create new chat
 export const createChat = async (): Promise<Chat> => {
@@ -42,6 +47,12 @@ export const getChats = async (chatId: string): Promise<Chat> => {
 
 export const getRecentChats = async (): Promise<RecentChat[]> => {
   const response = await api.get("/chat/recent");
+
+  return response.data;
+};
+
+export const getChatMessages = async (chatId: string): Promise<Message[]> => {
+  const response = await api.get(`/chat/${chatId}/messages`);
 
   return response.data;
 };

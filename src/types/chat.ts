@@ -46,3 +46,12 @@ export interface RecentChat {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface Message {
+  _id: string;
+  chatId: string;
+  sender: "user" | "assistant";
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+}

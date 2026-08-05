@@ -8,8 +8,8 @@ import {
 
 import api from "../api/axios";
 import type { AuthResponse, User } from "../types/auth";
-import { createChat } from "../services/chatService";
-
+import { createChat, getChatMessages } from "../services/chatService";
+import type { Message } from "../types/chat";
 
 interface AuthContextType {
   user: User | null;
@@ -20,7 +20,10 @@ interface AuthContextType {
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
   handNewChat: () => Promise<void>;
+  messages: Message[];
+  loadChat: (chatId: string) => Promise<void>;
   chatId: string;
+  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -39,6 +42,7 @@ export function AuthProvider({ children }: Props) {
 
   const [loading, setLoading] = useState(true);
   const [loadingChat, setLoadingChat] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
 
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
@@ -108,13 +112,16 @@ export function AuthProvider({ children }: Props) {
 
     loadUser();
   }, []);
-
   const handNewChat = async () => {
     try {
       setLoadingChat(true);
+
+      // Clear previous conversation
+      setMessages([]);
+
       const chat = await createChat();
+
       setChatId(chat._id);
-      console.log("chat", chat);
     } catch (error) {
       console.error(error);
     } finally {
@@ -122,6 +129,22 @@ export function AuthProvider({ children }: Props) {
     }
   };
 
+  const loadChat = async (chatId: string) => {
+    try {
+      setLoadingChat(true);
+
+      setChatId(chatId);
+
+      const data = await getChatMessages(chatId);
+
+      // Replace current conversation
+      setMessages(data);
+    } catch (error) {
+      console.error("Failed to load messages", error);
+    } finally {
+      setLoadingChat(false);
+    }
+  };
   return (
     <AuthContext.Provider
       value={{
@@ -134,6 +157,9 @@ export function AuthProvider({ children }: Props) {
         logout,
         handNewChat,
         chatId,
+        loadChat,
+        messages,
+        setMessages,
       }}
     >
       {children}

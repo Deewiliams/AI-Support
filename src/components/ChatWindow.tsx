@@ -4,22 +4,24 @@ import { useAuth } from "../context/AuthContext";
 import { sendChatMessage } from "../services/chatService";
 
 export default function ChatWindow() {
-  const { chatId } = useAuth();
+  const { chatId, messages, setMessages } = useAuth();
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
-
- 
+  console.log("messages", messages);
   const handleSendMessage = async () => {
+    if (!message.trim()) return;
+
     try {
       setLoading(true);
+
       const response = await sendChatMessage(chatId, message);
-      console.log("response", response);
+
       setMessages((prev) => [
         ...prev,
         response.userMessage,
         response.assistantMessage,
       ]);
+
       setMessage("");
     } catch (error) {
       console.error(error);
@@ -27,6 +29,7 @@ export default function ChatWindow() {
       setLoading(false);
     }
   };
+
   return (
     <Box
       h="90vh"
