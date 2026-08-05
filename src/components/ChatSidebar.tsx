@@ -14,7 +14,7 @@ export default function ChatSidebar() {
           + New chat
         </Button>
 
-        <Text c="dimmed">My Conversations</Text>
+        <Text c="dimmed">Recent Chats</Text>
 
         <Button variant="subtle">Order Problem</Button>
 
