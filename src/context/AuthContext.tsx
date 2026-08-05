@@ -15,6 +15,7 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   loading: boolean;
+  loadingChat: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
@@ -37,6 +38,7 @@ export function AuthProvider({ children }: Props) {
   );
 
   const [loading, setLoading] = useState(true);
+  const [loadingChat, setLoadingChat] = useState(false);
 
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
@@ -109,14 +111,14 @@ export function AuthProvider({ children }: Props) {
 
   const handNewChat = async () => {
     try {
-      setLoading(true);
+      setLoadingChat(true);
       const chat = await createChat();
       setChatId(chat._id);
       console.log("chat", chat);
     } catch (error) {
       console.error(error);
     } finally {
-      setLoading(false);
+      setLoadingChat(false);
     }
   };
 
@@ -126,6 +128,7 @@ export function AuthProvider({ children }: Props) {
         user,
         token,
         loading,
+        loadingChat,
         login,
         register,
         logout,
