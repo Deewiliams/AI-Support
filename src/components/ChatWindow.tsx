@@ -1,14 +1,13 @@
 import { Box, Group, TextInput, Button, Paper } from "@mantine/core";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 const API_URL = "http://localhost:8000/api/chat";
 
 export default function ChatWindow() {
+  const { chatId } = useAuth();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<any[]>([]);
-
-  // This should come from your "Create Chat" endpoint
-  const [chatId] = useState("6a722db82871069b924d1b10");
 
   const sendMessage = async () => {
     if (!message.trim()) return;

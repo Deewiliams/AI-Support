@@ -1,12 +1,18 @@
 import { Button, Stack, Title, Text } from "@mantine/core";
+import { useAuth } from "../context/AuthContext";
 
 export default function ChatSidebar() {
+  const { handNewChat, chatId, loading } = useAuth();
+  console.log("chatId", chatId);
   return (
     <>
       <Stack p="md">
         <Title order={3}>🤖 Support AI</Title>
 
-        <Button>+ New Chat</Button>
+        <Button onClick={handNewChat} loading={loading}>
+          {" "}
+          + New chat
+        </Button>
 
         <Text c="dimmed">My Conversations</Text>
 
