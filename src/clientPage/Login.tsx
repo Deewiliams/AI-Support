@@ -44,14 +44,11 @@ export default function Login() {
       setLoading(true);
 
       setError("");
-       await login(values.email, values.password);
+      await login(values.email, values.password);
 
       navigate("/chat");
     } catch (error) {
-      setError(
-        error.response?.data?.message ||
-          "Login failed. Please check your credentials.",
-      );
+      setError("Login failed. Please check your credentials.");
     } finally {
       setLoading(false);
     }

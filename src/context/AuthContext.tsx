@@ -3,7 +3,6 @@ import {
   useContext,
   useState,
   useEffect,
-  ReactNode,
 } from "react";
 
 import api from "../api/axios";
@@ -29,7 +28,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 interface Props {
-  children: ReactNode;
+  children:  React.ReactNode;
 }
 
 export function AuthProvider({ children }: Props) {

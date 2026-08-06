@@ -1,9 +1,8 @@
 import { Center, Paper, Stack, Title, Text } from "@mantine/core";
 
-import { ReactNode } from "react";
 
 interface Props {
-  children: ReactNode;
+  children: React.ReactNode;
   title: string;
   description: string;
 }
