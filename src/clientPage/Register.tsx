@@ -1,60 +1,103 @@
 import { Button, PasswordInput, TextInput, Stack, Anchor } from "@mantine/core";
-
+import { useForm } from "@mantine/form";
+import { notifications } from "@mantine/notifications";
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
+import { registerUser } from "../services/chatService";
 
 export default function Register() {
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleRegister = async () => {
+  const form = useForm({
+    mode: "uncontrolled",
+    initialValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+
+    validate: {
+      name: (value = "") =>
+        value.trim().length >= 2 ? null : "Name must be at least 2 characters",
+      email: (value) =>
+        /^\S+@\S+\.\S+$/.test(value) ? null : "Please enter a valid email",
+
+      password: (value) =>
+        value.length >= 6 ? null : "Password must be at least 6 characters",
+
+      confirmPassword: (value, values) =>
+        value === values.password ? null : "Passwords do not match",
+    },
+  });
+
+  const handleRegister = async (values: typeof form.values) => {
     setLoading(true);
-
+    console.log("Registering user with values:", values);
     try {
+      const response = await registerUser({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+      });
+
+      console.log("Register response:", response);
+
+      navigate("/login");
+    } catch (error) {
+      console.error("Error registering user:", error);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <AuthCard
-      title="Create your account"
-      description="Join our AI customer support platform"
-    >
-      <Stack>
-        <TextInput label="Full name" placeholder="John Doe" required />
+    <AuthCard title="Register" description="Create your account">
+      <form
+        onSubmit={(e) => {
+          console.log("Form submitted", form.values);
+          form.onSubmit(handleRegister)(e);
+        }}
+      >
+        <Stack>
+          <TextInput
+            label="Full Name"
+            placeholder="John Doe"
+            key={form.key("name")}
+            {...form.getInputProps("name")}
+          />
+          <TextInput
+            label="Email address"
+            placeholder="example@gmail.com"
+            key={form.key("email")}
+            {...form.getInputProps("email")}
+          />
 
-        <TextInput
-          label="Email address"
-          placeholder="example@gmail.com"
-          required
-        />
+          <PasswordInput
+            label="Password"
+            placeholder="Create password"
+            key={form.key("password")}
+            {...form.getInputProps("password")}
+          />
 
-        <PasswordInput
-          label="Password"
-          placeholder="Create password"
-          required
-        />
+          <PasswordInput
+            label="Confirm password"
+            placeholder="Repeat password"
+            key={form.key("confirmPassword")}
+            {...form.getInputProps("confirmPassword")}
+          />
 
-        <PasswordInput
-          label="Confirm password"
-          placeholder="Repeat password"
-          required
-        />
+          <Button type="submit" loading={loading} size="md" radius="md">
+            Create Account
+          </Button>
 
-        <Button
-          loading={loading}
-          size="md"
-          radius="md"
-          onClick={handleRegister}
-        >
-          Create Account
-        </Button>
-
-        <Anchor href="/login" ta="center" size="sm">
-          Already have an account? Login
-        </Anchor>
-      </Stack>
+          <Anchor href="/login" ta="center" size="sm">
+            Already have an account? Login
+          </Anchor>
+        </Stack>
+      </form>
     </AuthCard>
   );
 }

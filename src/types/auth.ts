@@ -9,4 +9,9 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface RegisterResponse {
+  name: string;
+  email: string;
+  password: string;
+}
 

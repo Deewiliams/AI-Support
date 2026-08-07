@@ -1,4 +1,5 @@
 import api from "../api/axios";
+import type { RegisterResponse } from "../types/auth";
 import type {
   Chat,
   Message,
@@ -53,6 +54,14 @@ export const getRecentChats = async (): Promise<RecentChat[]> => {
 
 export const getChatMessages = async (chatId: string): Promise<Message[]> => {
   const response = await api.get(`/chat/${chatId}/messages`);
+
+  return response.data;
+};
+
+export const registerUser = async (
+  user: RegisterResponse,
+): Promise<RegisterResponse> => {
+  const response = await api.post("/auth/register", user);
 
   return response.data;
 };
