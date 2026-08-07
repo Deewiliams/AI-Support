@@ -10,8 +10,19 @@ export interface AuthResponse {
 }
 
 export interface RegisterResponse {
+  message?: string;
   name: string;
   email: string;
   password: string;
 }
+
+// export interface RegisterResponse {
+//   message: string;
+//   token: string;
+//   user: {
+//     id: string;
+//     name: string;
+//     email: string;
+//   };
+// }
 

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
 import { registerUser } from "../services/chatService";
+import { IconCheck } from "@tabler/icons-react";
 
 export default function Register() {
   const [loading, setLoading] = useState(false);
@@ -43,11 +44,22 @@ export default function Register() {
         password: values.password,
       });
 
-      console.log("Register response:", response);
+      notifications.show({
+        title: "Account created",
+        message:
+          response.message || "Your account has been created successfully",
+        color: "green",
+        icon: <IconCheck size={16} />,
+      });
 
       navigate("/login");
     } catch (error) {
-      console.error("Error registering user:", error);
+      notifications.show({
+        title: "Error",
+        message: "An error occurred while creating your account",
+        color: "red",
+        icon: <IconCheck size={16} />,
+      });
     } finally {
       setLoading(false);
     }
