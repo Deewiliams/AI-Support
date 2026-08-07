@@ -66,7 +66,7 @@ export default function Register() {
   };
 
   return (
-    <AuthCard title="Register" description="Create your account">
+    <AuthCard title="Register with us" description="Create your account">
       <form
         onSubmit={(e) => {
           console.log("Form submitted", form.values);
